@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build
+dist/
+dist-ssr/
+*.local
+
+# Temporary archives, scripts, and raw media
+*.zip
+*.log
+*.mp4
+*.tmp
+extracted_*/
+crop_check/
+*.jpg
+*.jpeg
+!public/**
+painting_frames.html
+*.py
+logo_cropped.png
+logo_transparent.png
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
+
+__pycache__/
