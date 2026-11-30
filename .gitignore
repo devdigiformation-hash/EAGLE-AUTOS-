@@ -33,3 +33,9 @@ Thumbs.db
 .vercel/
 
 __pycache__/
+
+.vercel
+
+preview_*.png
+test_*.png
+logo_clean_*.png
