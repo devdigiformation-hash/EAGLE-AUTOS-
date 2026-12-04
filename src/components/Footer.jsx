@@ -109,7 +109,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-[#1E1E24] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} EAGLE AUTOS. All rights reserved. | Contact: {SITE_CONFIG.phone}</p>
           <p className="text-[11px] text-slate-600">
-            Automotive workshop presentation with scroll-scrubbed cinematic visualization.
+            Automotive workshop presentation with automatic cinematic video visualization.
           </p>
         </div>
 

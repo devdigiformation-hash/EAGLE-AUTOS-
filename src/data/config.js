@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
       id: "mechanical",
       title: "Mechanical & Suspension Repair",
       subtitle: "Precision engineering, suspension overhaul & engine diagnostics",
-      sequenceKey: "seq1_mechanical",
-      frameCount: 50,
-      duration: "15s Source",
+      videoSrc: "/videos/mechanical.mp4",
+      posterSrc: "/videos/posters/mechanical.webp",
+      durationSeconds: 10.0,
       featuredVehicles: "Toyota Land Cruiser & Honda City",
       description: "Complete mechanical overhaul, steering rack inspection, front & rear shock absorbers, bushing replacement, brake disc servicing, and engine performance diagnostics.",
       highlights: [
@@ -33,9 +33,9 @@ export const SITE_CONFIG = {
       id: "diagnostics",
       title: "Auto Electrical & Computer Diagnostics",
       subtitle: "OBD-II live telemetry, ECU scanning & wiring harness troubleshooting",
-      sequenceKey: "seq2_diagnostics",
-      frameCount: 50,
-      duration: "10s Source",
+      videoSrc: "/videos/diagnostics.mp4",
+      posterSrc: "/videos/posters/diagnostics.webp",
+      durationSeconds: 10.0,
       featuredVehicles: "Toyota Fortuner & BMW 3/5 Series",
       description: "Advanced OBD-II computerized scanning, ECU fault code analysis, sensor troubleshooting (O2, MAF, ABS, TPS), wiring harness repair, and battery/alternator charging diagnostics.",
       highlights: [
@@ -51,10 +51,10 @@ export const SITE_CONFIG = {
       id: "ac",
       title: "Car AC Service & Climate Care",
       subtitle: "Refrigerant recovery/recharge, pressure leak testing & compressor overhaul",
-      sequenceKey: "seq3_ac",
-      frameCount: 50,
-      duration: "10s Source",
-      featuredVehicles: "Toyota Fortuner SUV",
+      videoSrc: "/videos/ac.mp4",
+      posterSrc: "/videos/posters/ac.webp",
+      durationSeconds: 10.0,
+      featuredVehicles: "Toyota Fortuner & BMW Diagnostics",
       description: "Professional manifold gauge diagnosis, R134a/refrigerant vacuum & precision recharge, compressor overhaul, condenser flushing, cooling coil leak checks, and cabin filter replacement.",
       highlights: [
         "Digital manifold gauge high/low pressure diagnostic",
@@ -69,9 +69,9 @@ export const SITE_CONFIG = {
       id: "painting",
       title: "Precision Painting & Body Finishing",
       subtitle: "Bumper preparation, surface filler, spray booth masking & high-gloss clear coat",
-      sequenceKey: "seq4_painting",
-      frameCount: 42, // Cleaned: frames 1-8 removed to eliminate AI misplaced logo per user instruction
-      duration: "10s Source (Curated)",
+      videoSrc: "/videos/painting.mp4",
+      posterSrc: "/videos/posters/painting.webp",
+      durationSeconds: 8.625, // Trimmed opening frames 0-32 with misplaced Mercedes trunk logo
       featuredVehicles: "Toyota Corolla & Mercedes-Benz Sedan",
       description: "Meticulous surface prep, dent smoothing, plastic bumper reconstruction, electrostatic masking, computerized color matching, and dust-free heated spray booth application with mirror finish.",
       highlights: [

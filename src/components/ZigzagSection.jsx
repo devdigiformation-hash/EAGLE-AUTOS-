@@ -1,6 +1,7 @@
 import React from 'react';
-import { MessageCircle, CheckCircle2, ChevronRight, Sparkles, Wrench, Cpu, Snowflake, Paintbrush } from 'lucide-react';
-import ScrollSequence from './ScrollSequence';
+import { CheckCircle2, ChevronRight, Sparkles, Wrench, Cpu, Snowflake, Paintbrush } from 'lucide-react';
+import { OfficialWhatsAppIcon } from './Icons';
+import AutoPlayVideo from './AutoPlayVideo';
 import { SITE_CONFIG } from '../data/config';
 
 const ICONS = {
@@ -20,42 +21,51 @@ export default function ZigzagSection({
   return (
     <section 
       id={service.id} 
-      className="relative w-full py-16 sm:py-24 border-t border-[#1E1E24] bg-[#0B0B0D]"
+      className="relative w-full py-16 sm:py-24 border-t border-[#1E1E24] bg-[#0B0B0D] scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Tag */}
-        <div className="flex items-center gap-3 mb-10">
-          <div className="w-10 h-10 rounded-xl bg-[#141418] border border-[#2A2A36] flex items-center justify-center text-[#E31B23]">
-            <IconComponent className="w-5 h-5" />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#141418] border border-[#2A2A36] flex items-center justify-center text-[#E31B23] shrink-0">
+              <IconComponent className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-xs font-bold tracking-widest uppercase text-[#E31B23]">
+                Service Section 0{index + 1}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                {service.title}
+              </h2>
+            </div>
           </div>
-          <div>
-            <span className="text-xs font-bold tracking-widest uppercase text-[#E31B23]">
-              Service Section 0{index + 1}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              {service.title}
-            </h2>
+
+          <div className="inline-flex items-center gap-2 self-start sm:self-auto bg-[#141418] px-3.5 py-1.5 rounded-lg border border-[#2A2A36] text-xs font-medium text-slate-300">
+            <span className="w-2 h-2 rounded-full bg-[#E31B23]" />
+            <span>Featured: {service.featuredVehicles}</span>
           </div>
         </div>
 
         {/* Zigzag Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Visual Sequence Panel (Takes 7 cols on desktop) */}
+          {/* Visual Video Panel (Takes 7 cols on desktop — unobstructed rounded container) */}
           <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-            <ScrollSequence
-              sequenceKey={service.sequenceKey}
-              frameCount={service.frameCount}
-              badgeText={`Featured: ${service.featuredVehicles}`}
-            />
+            <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#2A2A36] bg-[#141418] shadow-2xl shadow-black/80">
+              <AutoPlayVideo
+                src={service.videoSrc}
+                poster={service.posterSrc}
+                ariaLabel={`${service.title} — ${service.featuredVehicles}`}
+              />
+            </div>
           </div>
 
           {/* Copy Panel (Takes 5 cols on desktop) */}
-          <div className={`lg:col-span-5 flex flex-col justify-center ${isReversed ? 'lg:order-1' : 'lg:order-2'} lg:sticky lg:top-32 pt-4 lg:pt-0`}>
+          <div className={`lg:col-span-5 flex flex-col justify-center ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
             
             <p className="text-xs sm:text-sm font-semibold text-[#E31B23] mb-2 flex items-center gap-1.5 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>{service.subtitle}</span>
             </p>
 
@@ -86,9 +96,9 @@ export default function ZigzagSection({
                 href={SITE_CONFIG.getWhatsAppQuoteUrl(service.whatsappServiceTag)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#22c55e] hover:to-[#0f766e] shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 fill-white text-emerald-950" />
+                <OfficialWhatsAppIcon className="w-4 h-4 text-white" />
                 <span>Book on WhatsApp ({SITE_CONFIG.phone})</span>
               </a>
 

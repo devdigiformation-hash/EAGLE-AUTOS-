@@ -31,7 +31,7 @@ export default function TrustSection() {
   ];
 
   return (
-    <section id="workflow" className="py-20 sm:py-28 bg-[#0E0E12] border-t border-[#1E1E24]">
+    <section id="workflow" className="py-20 sm:py-28 bg-[#0E0E12] border-t border-[#1E1E24] scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}

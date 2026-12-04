@@ -1,27 +1,36 @@
 import React from 'react';
 import { ArrowDown, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { OfficialWhatsAppIcon } from './Icons';
-import ScrollSequence from './ScrollSequence';
+import AutoPlayVideo from './AutoPlayVideo';
 import { SITE_CONFIG } from '../data/config';
 
 export default function HeroSection() {
   const mechanicalService = SITE_CONFIG.services[0];
 
   return (
-    <section id="hero" className="relative w-full bg-[#0B0B0D]">
-      {/* Scroll Sequence Layer */}
-      <ScrollSequence
-        sequenceKey={mechanicalService.sequenceKey}
-        frameCount={mechanicalService.frameCount}
-        overlayGradient={true}
-        isHero={true}
-      />
+    <section
+      id="hero"
+      className="relative w-full min-h-[100svh] bg-[#0B0B0D] overflow-hidden flex flex-col justify-between"
+    >
+      {/* Full-Viewport Automatic Video Background */}
+      <div className="absolute inset-0 w-full h-full z-0">
+        <AutoPlayVideo
+          src={mechanicalService.videoSrc}
+          poster={mechanicalService.posterSrc}
+          isHero={true}
+          ariaLabel="EAGLE AUTOS mechanics servicing Toyota Land Cruiser and Honda City"
+          objectPosition="object-[62%_center] sm:object-center"
+        />
 
-      {/* Floating Content Overlay */}
-      <div className="absolute top-0 left-0 right-0 h-screen pointer-events-none flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-12 px-4 sm:px-8 lg:px-16 z-20">
+        {/* Gradient overlays to guarantee text legibility */}
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/35 to-[#0B0B0D]/65 sm:bg-gradient-to-r sm:from-[#0B0B0D]/95 sm:via-[#0B0B0D]/55 sm:to-transparent" />
+      </div>
+
+      {/* Foreground Hero Content (Free-scrolling, zero pinning) */}
+      <div className="relative z-10 flex-1 flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-12 px-4 sm:px-8 lg:px-16">
         
         {/* Top/Center Left Hero Copy */}
-        <div className="max-w-2xl my-auto pointer-events-auto">
+        <div className="max-w-2xl my-auto">
           
           {/* Tagline pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141418]/90 border border-[#E31B23]/40 backdrop-blur-md mb-4 shadow-lg shadow-black/60">
@@ -87,11 +96,11 @@ export default function HeroSection() {
 
         </div>
 
-        {/* Scroll indicator prompt at bottom */}
-        <div className="pointer-events-auto flex items-center justify-between border-t border-[#2A2A36]/40 pt-4 text-xs text-slate-400">
+        {/* Bottom navigation prompt */}
+        <div className="flex items-center justify-between border-t border-[#2A2A36]/40 pt-4 mt-6 pr-20 sm:pr-0 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>Interactive Workshop Tour • Scroll down to inspect workshop workflow</span>
+            <span>EAGLE AUTOS Workshop • Scroll down to explore our services</span>
           </div>
           <a href="#diagnostics" className="hidden sm:flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors">
             <span>Next: Diagnostics</span>
