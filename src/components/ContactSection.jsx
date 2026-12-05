@@ -27,7 +27,7 @@ export default function ContactSection() {
 *Details:* ${formData.message || 'I would like to schedule an inspection.'}`;
 
     const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    window.open(waUrl, '_blank');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 

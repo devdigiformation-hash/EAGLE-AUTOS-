@@ -3,9 +3,9 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 /**
  * Visibility-aware automatic HTML5 video player.
  * - Independent of scroll speed, direction, or stop position.
- * - Enters viewport (>= 30% visible) -> starts from 0s at 1.0x natural speed.
+ * - Enters viewport (>= 35% visible or >= 50% viewport height) -> starts from 0s at 1.0x natural speed.
  * - Remains visible -> plays uninterrupted and holds final frame when ended.
- * - Leaves viewport (<= 5% visible) -> pauses and resets to 0s for next entry.
+ * - Leaves viewport (<= 10% visible) -> pauses and resets to 0s for next entry.
  * - Re-enters viewport -> restarts automatically from 0s.
  * - Respects prefers-reduced-motion and handles playback errors gracefully.
  */
@@ -26,33 +26,10 @@ export default function AutoPlayVideo({
   const reducedMotionRef = useRef(false);
 
   const [hasError, setHasError] = useState(false);
-
-  // Enforce muted & inline DOM properties for iOS Safari / Android Chrome autoplay
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.playbackRate = 1.0;
-
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      reducedMotionRef.current = mq.matches;
-      if (mq.matches && !video.paused) {
-        video.pause();
-      }
-      const handleMotionPref = (e) => {
-        reducedMotionRef.current = e.matches;
-        if (e.matches && videoRef.current) {
-          videoRef.current.pause();
-        }
-      };
-      mq.addEventListener?.('change', handleMotionPref);
-      return () => mq.removeEventListener?.('change', handleMotionPref);
-    }
-  }, []);
+  const [prefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  );
 
   const startFromBeginning = useCallback(() => {
     const video = videoRef.current;
@@ -122,6 +99,35 @@ export default function AutoPlayVideo({
     }
   }, []);
 
+  // Enforce muted & inline DOM properties for iOS Safari / Android Chrome autoplay
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.playbackRate = 1.0;
+
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      reducedMotionRef.current = mq.matches;
+      if (mq.matches && !video.paused) {
+        video.pause();
+      }
+      const handleMotionPref = (e) => {
+        reducedMotionRef.current = e.matches;
+        if (e.matches && videoRef.current) {
+          videoRef.current.pause();
+        } else if (!e.matches && isInViewRef.current && !hasCompletedRef.current) {
+          startFromBeginning();
+        }
+      };
+      mq.addEventListener?.('change', handleMotionPref);
+      return () => mq.removeEventListener?.('change', handleMotionPref);
+    }
+  }, [startFromBeginning]);
+
   // Natural completion holds final frame; media errors fall back cleanly to poster
   useEffect(() => {
     const video = videoRef.current;
@@ -131,18 +137,26 @@ export default function AutoPlayVideo({
       hasCompletedRef.current = true;
     };
 
+    const handleLoadedMetadata = () => {
+      if (!isInViewRef.current && (!video.paused || video.currentTime > 0)) {
+        pauseAndReset();
+      }
+    };
+
     const handleError = () => {
       setHasError(true);
     };
 
     video.addEventListener('ended', handleEnded);
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
     video.addEventListener('error', handleError);
 
     return () => {
       video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       video.removeEventListener('error', handleError);
     };
-  }, []);
+  }, [pauseAndReset]);
 
   // IntersectionObserver with hysteresis (enter >= 35%, exit <= 10%)
   useEffect(() => {
@@ -156,14 +170,22 @@ export default function AutoPlayVideo({
       for (const entry of entries) {
         const ratio = entry.intersectionRatio;
         const intersecting = entry.isIntersecting;
+        const rootHeight = entry.rootBounds?.height || window.innerHeight || 0;
+        const viewportRatio = rootHeight > 0 ? entry.intersectionRect.height / rootHeight : 0;
 
         if (!isInViewRef.current) {
-          if (intersecting && ratio >= ENTER_RATIO) {
+          if (intersecting && (ratio >= ENTER_RATIO || viewportRatio >= 0.50)) {
             isInViewRef.current = true;
             startFromBeginning();
+          } else if (!intersecting || (ratio <= EXIT_RATIO && viewportRatio < 0.35)) {
+            hasInitialCheckRef.current = true;
+            const video = videoRef.current;
+            if (video && (!video.paused || video.currentTime > 0)) {
+              pauseAndReset();
+            }
           }
         } else {
-          if (!intersecting || ratio <= EXIT_RATIO) {
+          if (!intersecting || (ratio <= EXIT_RATIO && viewportRatio < 0.35)) {
             isInViewRef.current = false;
             pauseAndReset();
           }
@@ -189,7 +211,7 @@ export default function AutoPlayVideo({
       {!hasError ? (
         <video
           ref={videoRef}
-          autoPlay={isHero}
+          autoPlay={isHero && !prefersReducedMotion}
           muted
           playsInline
           preload={isHero ? 'auto' : 'metadata'}
@@ -199,7 +221,7 @@ export default function AutoPlayVideo({
           controlsList="nodownload noplaybackrate noremoteplayback"
           className={`w-full h-full block object-cover ${objectPosition}`}
         >
-          <source src={src} type="video/mp4" />
+          <source src={src} type="video/mp4" onError={() => setHasError(true)} />
         </video>
       ) : (
         <img

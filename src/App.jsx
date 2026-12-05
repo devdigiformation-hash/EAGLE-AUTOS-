@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import ZigzagSection from './components/ZigzagSection';
@@ -10,6 +10,17 @@ import { SITE_CONFIG } from './data/config';
 
 export default function App() {
   const [_, ...zigzagServices] = SITE_CONFIG.services;
+
+  // Support deep-link hash URLs (e.g. /#diagnostics, /#contact) after React mounts
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash.length > 1) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#0B0B0D] text-slate-100 flex flex-col font-sans selection:bg-[#E31B23] selection:text-white">
